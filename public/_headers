@@ -1,0 +1,21 @@
+# Netlify response headers.
+# Built JS, CSS and fonts have a content hash in their names, so browsers may keep them forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images and 3D data keep their names when replaced: cache for a week, then check for a newer copy.
+/products/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/sparks/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/tex/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/og/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Every page (index.html, _pages/*.html, 404.html) is checked for a new deploy on each visit.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

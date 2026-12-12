@@ -1,0 +1,154 @@
+/* Process.
+   One pinned film of real photographs (components/process/HeatFilm.tsx) and a quiet frame around it.
+   The page reads its state from three variables the scroll loop writes on .hf-stage:
+   --heat  0 (35 °C) … 1 (1,620 °C)     --tc  the steel's colour at that temperature
+   --intro 1 while the opening title is up, 0 after     --fy  0 … 1 down the run
+   Hot steel is longer than cold steel: the type does the same, on Archivo's width axis. */
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.hf { position: relative; background: #030405; color: var(--zinc); }
+.hf-track { position: relative; height: 700svh; }
+.hf-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #030405; isolation: isolate; }
+.hf-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -2; }
+.hf-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.8) contrast(1.05); }
+.hf-scrim {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3, 4, 5, .86), rgba(3, 4, 5, .6) 30%, rgba(3, 4, 5, .12) 56%, rgba(3, 4, 5, 0) 70%),
+    linear-gradient(180deg, rgba(3, 4, 5, .75), transparent 20%, transparent 70%, rgba(3, 4, 5, .7));
+}
+
+.hf-ui {
+  position: relative; height: 100%;
+  display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr) 210px; grid-template-rows: auto minmax(0, 1fr) auto auto;
+  column-gap: 32px; padding-top: calc(var(--head-h) + 14px); padding-bottom: 3.5svh;
+}
+.hf-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hf-top .crumbs { margin: 0; }
+
+/* thermal view switch: the frame goes false-colour */
+.hf-thermal {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 999px;
+  border: 1px solid rgba(236, 238, 237, .3); background: rgba(3, 4, 5, .45); color: var(--zinc); font: inherit; font-weight: 600; font-size: .92rem;
+  transition: border-color .25s, background .25s;
+}
+.hf-thermal:hover { border-color: rgba(236, 238, 237, .6); }
+.hf-thermal:focus-visible { outline: 2px solid var(--heat); outline-offset: 3px; }
+.hf-thermal-dot { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(#1f0660, #8c0b8c, #e6331f, #ff8c05, #ffe040, #1f0660); opacity: .55; transition: opacity .25s, box-shadow .25s; }
+.hf-thermal.is-on { border-color: #ff8c05; background: rgba(40, 8, 60, .55); }
+.hf-thermal.is-on .hf-thermal-dot { opacity: 1; box-shadow: 0 0 12px #ff8c05; }
+
+/* the opening title and each stage's copy share one cell and cross over as the run starts */
+.hf-intro, .hf-copy { grid-column: 1; grid-row: 2; align-self: center; }
+.hf-intro { opacity: var(--intro); transform: translateY(calc((1 - var(--intro)) * -40px)); }
+.hf-copy { opacity: calc(1 - var(--intro)); }
+
+.hf-title {
+  margin: 0 0 22px; font-size: clamp(3.1rem, 8.2vw, 8.6rem); line-height: .86; letter-spacing: -.015em;
+  font-weight: 850; font-stretch: calc(62% + 63% * var(--heat));
+  color: #FFF4DA; text-shadow: 0 0 calc(var(--heat) * 46px) rgba(255, 170, 60, .45);
+}
+.hf-lead { margin: 0; max-width: 44ch; font-size: clamp(1.04rem, 1.3vw, 1.18rem); line-height: 1.55; color: #C3CBCE; }
+
+.hf-n { margin: 0 0 10px; font-size: .95rem; color: #8C989C; }
+.hf-t { margin: 0 0 8px; font-size: clamp(2rem, 3.7vw, 3.5rem); line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; }
+.hf-where { margin: 0 0 18px; font-weight: 650; color: color-mix(in srgb, var(--tc), #fff 35%); }
+.hf-d { margin: 0; max-width: 46ch; color: #C3CBCE; font-size: 1.04rem; line-height: 1.6; }
+
+/* the readout: weight and width follow the heat */
+.hf-temp {
+  grid-column: 1 / 3; grid-row: 4; margin: 0; white-space: nowrap; line-height: .8; letter-spacing: -.02em;
+  font-size: clamp(3.6rem, 7.5vw, 8rem); font-weight: calc(300 + 600 * var(--heat)); font-stretch: calc(62% + 63% * var(--heat));
+  color: var(--tc); text-shadow: 0 0 calc(var(--heat) * 60px) color-mix(in srgb, var(--tc) 55%, transparent);
+}
+.hf-temp small { font-size: .3em; font-weight: 600; font-stretch: 100%; margin-left: .12em; vertical-align: .95em; color: #B7C0C3; text-shadow: none; }
+
+.hf-see { display: inline-block; margin-top: 14px; color: var(--glow); font-weight: 650; }
+
+/* the heat curve: temperature across, stage down; doubles as stage navigation */
+.hf-rail { grid-column: 3; grid-row: 2 / 5; position: relative; margin: 4svh 0 6svh; }
+.hf-curve { position: absolute; top: 0; bottom: 0; left: 0; width: 46%; height: 100%; overflow: visible; }
+.hf-curve polyline { fill: none; stroke: rgba(236, 238, 237, .28); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.hf-mark {
+  position: absolute; top: calc(var(--fy) * 100%); left: calc(var(--heat) * 46%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: var(--tc); box-shadow: 0 0 0 4px rgba(3, 4, 5, .9), 0 0 calc(8px + var(--heat) * 22px) var(--tc);
+}
+.hf-rail ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.hf-rail li { position: absolute; left: 0; right: 0; top: calc(var(--y) * 100%); }
+.hf-node {
+  position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%);
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 6px 0 6px 52%;
+  border: 0; background: none; color: #7F8B8F; text-align: left; font-size: .84rem; line-height: 1.15; cursor: pointer;
+}
+.hf-node-dot { position: absolute; left: calc(var(--x) * 46%); top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: rgba(236, 238, 237, .45); }
+.hf-node-c { color: #5F6B70; font-size: .78rem; }
+.hf-node:hover, .hf-node.is-on { color: #fff; }
+.hf-node.is-on .hf-node-c { color: color-mix(in srgb, var(--sc), #fff 30%); }
+.hf-node:focus-visible { outline: 2px solid var(--heat); outline-offset: 2px; border-radius: 2px; }
+
+.hf-fine { margin: 0; padding-block: 28px 56px; color: #7F8B8F; font-size: .9rem; max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-intro { transform: none; }
+}
+
+/* ---------- small screens: the steel at the top, words at the bottom ---------- */
+@media (max-width: 900px) {
+  .hf-track { height: 660svh; }
+  .hf-scrim { background: linear-gradient(180deg, rgba(3, 4, 5, .6), transparent 16%, transparent 48%, rgba(3, 4, 5, .88) 70%, #030405); }
+  .hf-ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto; padding-bottom: 2.5svh; }
+  .hf-rail { display: none; }
+  .hf-temp { grid-column: 1; grid-row: 3; font-size: clamp(2.6rem, 13vw, 4.2rem); margin-bottom: 12px; }
+  .hf-intro, .hf-copy { grid-row: 4; align-self: end; }
+  .hf-title { font-size: clamp(2.7rem, 13vw, 4.6rem); margin-bottom: 14px; }
+  .hf-lead { font-size: .98rem; }
+  .hf-t { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+  .hf-where { margin-bottom: 10px; }
+  .hf-d { font-size: .95rem; line-height: 1.5; }
+  .hf-thermal { min-height: 36px; font-size: .85rem; padding: 0 12px 0 10px; }
+}
+
+/* ---------- What leaves the yard ----------
+   The billet leads (two columns by two rows); the six rolled products fill the 3 x 2 block beside it,
+   bars on the top row and sections below. Every breakpoint fills its grid exactly. */
+.yard-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+}
+.yard-grid > li { min-width: 0; }
+.yard-lead { grid-column: span 2; grid-row: span 2; }
+.yard-item {
+  position: relative; display: flex; flex-direction: column; height: 100%; padding: 14px 18px 18px;
+  border-radius: 4px; background: var(--paper); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line); transition: border-color .3s, box-shadow .3s;
+}
+.yard-item:hover { border-color: var(--heat); box-shadow: 0 10px 30px -18px rgba(168, 75, 8, .55); }
+.yard-item:focus-visible { outline: 3px solid var(--heat); outline-offset: 2px; }
+.yard-shot { flex: none; aspect-ratio: 16 / 9; margin: 0 -6px 12px; }
+.yard-shot img { position: absolute; inset: 0; }   /* the box sets the size, not the photo's own height */
+.yard-text { display: grid; gap: 3px; }
+.yard-name { font-weight: 750; font-stretch: 112%; font-size: 1.08rem; line-height: 1.2; }
+.yard-range { color: var(--ink-2); font-size: .88rem; }
+
+.yard-item-lead { padding: 22px 26px 26px; background: var(--mill); border-color: var(--mill); color: var(--paper); }
+.yard-item-lead:hover { border-color: var(--heat); }
+.yard-item-lead .yard-shot { flex: 1 1 auto; aspect-ratio: auto; min-height: 180px; margin: 4px 0 20px; }
+.yard-item-lead .yard-name { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 118%; }
+.yard-item-lead .yard-range { color: #B7C0C3; font-size: .98rem; }
+.yard-note { margin-top: 10px; max-width: 42ch; text-wrap: pretty; color: #C9D0D2; font-size: .95rem; line-height: 1.5; }
+
+@media (max-width: 1000px) {
+  .yard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yard-lead { grid-column: 1 / -1; grid-row: auto; }
+  .yard-item-lead { flex-direction: row; align-items: center; gap: 28px; }
+  .yard-item-lead .yard-shot { flex: 0 0 44%; min-height: 150px; margin: 0; }
+}
+@media (max-width: 600px) {
+  .yard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .yard-item { padding: 12px 14px 14px; }
+  .yard-item-lead { flex-direction: column; align-items: stretch; gap: 0; padding: 18px 18px 20px; }
+  .yard-item-lead .yard-shot { flex: none; min-height: 130px; margin: 0 0 14px; }
+  .yard-name { font-size: 1rem; }
+  .yard-range { font-size: .82rem; }
+}
