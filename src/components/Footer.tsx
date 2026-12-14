@@ -52,8 +52,8 @@ export function Footer() {
           </div>
           <div className="foot-bottom">
             <p>
-              <button type="button" className="foot-credit" aria-expanded={credit} aria-controls="foot-maker" onClick={openCredit}>Designed by</button>
-              {' '}© 2026 Sunrise Multi Steel Pvt. Ltd.
+              <span className="foot-credit" role="button" tabIndex={0} aria-expanded={credit} aria-controls="foot-maker" onClick={openCredit}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCredit() } }}>Designed by</span> © 2026 Sunrise Multi Steel Pvt. Ltd.
             </p>
             <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
           </div>
