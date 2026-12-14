@@ -1,8 +1,8 @@
 """Browser-tab and home-screen icons from the Sunrise mark.
 
 Source: assets-src/logo/sunrise-logo-stacked.png (the stacked logo; the hexagonal S mark is cut from its top).
-Writes public/favicon.ico (16, 32, 48 px) and public/apple-touch-icon.png (180 px): the orange mark on the
-site's dark mill tile, so its thin lines still read at 16 px on light and dark tab bars.
+Writes public/favicon.ico (16, 32, 48 px): the orange mark on a transparent background, and
+public/apple-touch-icon.png (180 px): the mark on the site's dark tile (home screens need a solid square).
 
     python scripts/make-icons.py      (needs Pillow)
 """
@@ -34,10 +34,11 @@ for y in range(mark.height):
             m[x, y] = (0, 0, 0, 0)
 
 
-def icon(size: int, pad: float, radius: float) -> Image.Image:
+def icon(size: int, pad: float, radius: float, tile: bool = True) -> Image.Image:
+    draw_tile = tile
     big = size * 8                          # draw large, then shrink once for clean edges
     tile = Image.new('RGBA', (big, big), (0, 0, 0, 0))
-    ImageDraw.Draw(tile).rounded_rectangle((0, 0, big - 1, big - 1), radius=round(big * radius), fill=TILE)
+    if draw_tile: ImageDraw.Draw(tile).rounded_rectangle((0, 0, big - 1, big - 1), radius=round(big * radius), fill=TILE)
     inner = round(big * (1 - 2 * pad))
     s = inner / max(mark.width, mark.height)
     mk = mark.resize((round(mark.width * s), round(mark.height * s)), Image.LANCZOS)
@@ -47,7 +48,8 @@ def icon(size: int, pad: float, radius: float) -> Image.Image:
 
 
 # small sizes: less padding so the mark is as large as possible
-ico = [icon(16, 0.08, 0.18), icon(32, 0.1, 0.2), icon(48, 0.11, 0.2)]
+# tab icon: the orange mark alone on a transparent background, like the logo itself
+ico = [icon(16, 0.02, 0, False), icon(32, 0.03, 0, False), icon(48, 0.04, 0, False)]
 ico[2].save(PUB / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
 apple = Image.new('RGBA', (180, 180), TILE)   # iOS fills transparency with black and rounds the corners itself
 apple.alpha_composite(icon(180, 0.16, 0))
