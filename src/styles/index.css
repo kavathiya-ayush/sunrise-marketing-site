@@ -93,6 +93,7 @@ html.lenis, html.lenis body { height: auto; }
 .stage-btn[aria-pressed=true] { color: var(--glow); }
 .stage-icon { padding: 0 10px; min-width: 36px; display: grid; place-items: center; }
 .has-stage .h1 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+.has-stage .h1-long { font-size: clamp(2.2rem, 3.9vw, 3.8rem); }   /* "Hexagonal" must fit beside the 3D stage */
 .stage-heat { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--heat); color: var(--ink); font: inherit; font-size: .85rem; font-weight: 700; user-select: none; -webkit-user-select: none; touch-action: none; transition: background-color .2s, box-shadow .3s, transform .15s; }
 .stage-heat:hover { background: #FFAA33; }
 .stage-heat[aria-pressed=true] { background: var(--glow); transform: scale(.97); box-shadow: 0 0 0 4px rgba(245, 150, 18, .25), 0 0 40px rgba(255, 160, 48, .55); }

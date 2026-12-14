@@ -86,7 +86,7 @@ export default function Product() {
         <div className={`wrap phero-grid${gl ? ' has-stage' : ''}`}>
           <div>
             <Crumbs light items={[['Home', '/'], ['Products', '/products'], [p.name]]} />
-            <h1 className="h1 h-light">{p.name}</h1>
+            <h1 className={`h1 h-light${p.name.split(' ').some((w) => w.length > 8) ? ' h1-long' : ''}`}>{p.name}</h1>
             <p className="lead-dim">{p.short}</p>
             <dl className="pfacts">
               <div><dt>Size range</dt><dd className="num">{p.range}</dd></div>
@@ -159,8 +159,9 @@ export default function Product() {
                 <p className="field-msg" id="size-msg" aria-live="polite">{msg}</p>
               </div>
             )}
-            <Link className="btn btn-heat btn-block" to={q}>
-              {size ? `Request a quote for ${size} ${p.name.toLowerCase()}` : `Request a quote for ${p.name.toLowerCase()}`}
+            <Link className="btn btn-heat btn-block qb-btn" to={q}>
+              <span className="qb-btn-main">Request a quote</span>
+              <span className="qb-btn-sub">{size ? `${p.name}, ${size}` : p.name}</span>
             </Link>
             <p className="qb-alt">Or call <a className="num" href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
           </aside>
