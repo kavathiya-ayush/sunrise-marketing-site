@@ -28,3 +28,6 @@ dist-ssr
 
 # Python caches from scripts/
 __pycache__/
+
+# Upload package for the hosting (rebuilt from dist/)
+upload/

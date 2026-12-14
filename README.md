@@ -106,9 +106,7 @@ Each build also writes everything both kinds of hosting need:
 - **Netlify (recommended):** `_redirects` and `_headers`. Connect this GitHub repo, build command `npm run build`,
   publish folder `dist`, add the domain `sunrisesteel.co` and point the DNS records at Netlify. Netlify issues the HTTPS
   certificate itself and redirects http and www.
-- **The current Apache/cPanel host:** `.htaccess`. Turn on SSL first (cPanel > SSL/TLS Status > Run AutoSSL, or
-  Let's Encrypt), because `.htaccess` sends every visitor to `https://sunrisesteel.co`. Then delete the old files from
-  `public_html` and upload the contents of `dist/`, including the hidden `.htaccess`.
+- **The current Apache/cPanel host (the plan for launch):** `.htaccess`. See "Replacing the old site" below.
 
 Both include: permanent 301 redirects from the old site's pages (`billets.html`, `contact-us.html` and the rest, see
 `OLD_URLS` in `src/data/seo.ts`) so Google carries their ranking over, and security headers (HSTS, a strict
@@ -121,3 +119,19 @@ address and phone as the site.
 Weak devices (2 GB of memory or less, 2 CPU cores or fewer, or data saver on; see `src/lib/device.ts`) get the same
 design with lighter work: canvases at 1x resolution, native scrolling instead of smooth scrolling, no cursor sparks,
 and the product photo before the 3D view.
+
+### Replacing the old site on the current host
+
+1. `npm run build`, then package `dist/` (without the Netlify-only `_redirects` and `_headers`) as
+   `upload/sunrise-website.zip`.
+2. cPanel > File Manager > `public_html`: select all (turn on "Show hidden files" in Settings), Compress to a zip,
+   Download it. That is the backup of the old site.
+3. cPanel > SSL/TLS Status > Run AutoSSL, and wait until sunrisesteel.co shows a green padlock. If the old site had an
+   `.htaccess` forcing http, it is removed in the next step.
+4. Delete everything in `public_html` (keep `cgi-bin` and `.well-known` if they are there).
+5. Upload `sunrise-website.zip` into `public_html`, Extract it, then delete the zip. Check that `.htaccess`,
+   `index.html` and the `assets` folder sit directly in `public_html`, not in a subfolder.
+6. Open https://sunrisesteel.co, a product page, and http://sunrisesteel.co/billets.html (should land on
+   /products/billets). If nothing opens at all, the SSL certificate is missing: edit `.htaccess` and put `#` in front
+   of the three "Always HTTPS" lines, then finish step 3.
+7. Google Search Console: add the site, submit https://sunrisesteel.co/sitemap.xml, request indexing of the home page.

@@ -44,7 +44,9 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
-# Always HTTPS, always ${base.replace('https://', '')} (no www)
+# Always HTTPS, always ${base.replace('https://', '')} (no www).
+# Needs an SSL certificate on the domain first (cPanel > SSL/TLS Status > Run AutoSSL).
+# If the site will not open after upload, the certificate is missing: put # in front of the next 3 lines.
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^${host}$ [NC]
 RewriteRule ^(.*)$ ${base}/$1 [R=301,L]
@@ -64,15 +66,17 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 Header always set Content-Security-Policy "${CSP}"
 Header unset X-Powered-By
-<FilesMatch "\\.(html)$">
+# Pages: always check for a new version. Built JS/CSS/fonts have a hash in their names: keep for a year.
+# Images and 3D data: a week. (By file type, which works on Apache 2.2 as well as 2.4.)
+<FilesMatch "\\.(html|txt|xml)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
-<If "%{REQUEST_URI} =~ m#^/assets/#">
+<FilesMatch "\\.(js|css|woff2)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
-</If>
-<If "%{REQUEST_URI} =~ m#^/(img|products|sparks|tex|og)/#">
-Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
-</If>
+</FilesMatch>
+<FilesMatch "\\.(webp|png|jpe?g|svg|ico|bin|ktx2|json)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>
