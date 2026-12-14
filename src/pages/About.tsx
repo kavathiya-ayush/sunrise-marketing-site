@@ -8,6 +8,7 @@ import { HeatWords, PourText, Stamp, usePointerVars } from '@/components/Forge'
 import { useCinematic, useMedia } from '@/lib/hooks'
 import { cn } from '@/lib/heat'
 import '@/styles/about.css'
+import { canvasDpr } from '@/lib/device'
 
 export default function About() {
   return (
@@ -153,7 +154,7 @@ function BilletField({ subs, initial }: { subs: RefObject<Set<Draw>>; initial: n
     let W = 0, H = 0, cols = 0, cell = 0, ox = 0, oy = 0, last = initial
     const size = () => {
       const r = c.getBoundingClientRect()
-      const dpr = Math.min(devicePixelRatio || 1, 2)
+      const dpr = canvasDpr(2)
       W = r.width; H = r.height
       c.width = Math.round(W * dpr); c.height = Math.round(H * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { lowEnd } from '@/lib/device'
 import { Link, useParams } from 'react-router-dom'
 import { CONTACT, PRODUCTS, productBySlug, type Product as Item } from '@/data/site'
 import { ProductShot } from '@/components/ProductShot'
@@ -30,7 +31,6 @@ function dimLabels(p: Item, size: string): string[] {
 }
 
 /** Data saver on: don't fetch the 3D view until asked. */
-const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 
 function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false }
@@ -45,7 +45,7 @@ export default function Product() {
   const [gl] = useState(hasWebGL)
   // phones and data saver get the photo first and load the 3D view (three.js and textures, about 1 MB) on a tap
   const small = useMedia('(max-width: 800px)')
-  const [lite] = useState(saveData)
+  const lite = lowEnd   // weak device or data saver: photo first, 3D on tap
   const [open3d, setOpen3d] = useState<string | null>(null)
   useEffect(() => { setSize(''); setRaw(''); setMsg('') }, [slug])
   if (!p) return <NotFound />

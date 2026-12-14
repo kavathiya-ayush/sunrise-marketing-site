@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { lowEnd } from '@/lib/device'
 
 /** Sparks thrown off the pointer, like a grinder. Only for fine pointers with motion allowed. */
 export function SparkCursor() {
@@ -6,6 +7,7 @@ export function SparkCursor() {
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (lowEnd) return
     const c = ref.current!
     const ctx = c.getContext('2d')!
     type S = { x: number; y: number; vx: number; vy: number; life: number; max: number }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { burnState, filmShift, kenBurns } from './film'
+import { canvasDpr, lowEnd } from '@/lib/device'
 
 /**
  * The Process page's picture: real photographs of each stage, run through one WebGL2 shader.
@@ -225,10 +226,10 @@ export function HeatFilm({ shots, frame, className, onFail }: {
     void (async () => { await Promise.all([load(0), load(1)]); for (let i = 2; i < shots.length; i++) await load(i) })()
 
     // ---- size: adaptive resolution ----
-    let quality = window.innerWidth < 700 ? 0.85 : 1
+    let quality = lowEnd ? 0.75 : window.innerWidth < 700 ? 0.85 : 1
     let W = 1, H = 1
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality
+      const dpr = canvasDpr(1.5) * quality
       W = Math.max(1, Math.round(canvas.clientWidth * dpr))
       H = Math.max(1, Math.round(canvas.clientHeight * dpr))
       canvas.width = W; canvas.height = H

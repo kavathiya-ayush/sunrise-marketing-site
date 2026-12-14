@@ -18,6 +18,7 @@
  */
 import { useEffect, useRef } from 'react'
 import type { ShapeId } from '@/data/site'
+import { canvasDpr } from '@/lib/device'
 
 type Homes = { x: Float32Array; y: Float32Array; z: Float32Array; light: Float32Array; floor: number }
 
@@ -213,7 +214,7 @@ export function SteelSparks({ shape, onEngage }: Props) {
     // ---- layout ----
     let W = 1, H = 1, dpr = 1, S = 600, cx = 0, cy = 0
     const layout = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
+      dpr = canvasDpr(small ? 1.5 : 2)
       W = canvas.clientWidth || 1
       H = canvas.clientHeight || 1
       canvas.width = Math.round(W * dpr)

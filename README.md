@@ -97,3 +97,27 @@ Same as the static site: real photos in `public/img/`, confirm specs and the 1.4
 confirm or remove the typical process temperatures, and connect the quote form to a backend if
 submissions should be stored (it currently opens the visitor's email app or WhatsApp).
 "# sunrise-marketing-site" 
+
+## Going live on sunrisesteel.co
+
+The old site (PHP 5.4 on Apache, no HTTPS) is replaced by the `dist/` folder from `npm run build`.
+Each build also writes everything both kinds of hosting need:
+
+- **Netlify (recommended):** `_redirects` and `_headers`. Connect this GitHub repo, build command `npm run build`,
+  publish folder `dist`, add the domain `sunrisesteel.co` and point the DNS records at Netlify. Netlify issues the HTTPS
+  certificate itself and redirects http and www.
+- **The current Apache/cPanel host:** `.htaccess`. Turn on SSL first (cPanel > SSL/TLS Status > Run AutoSSL, or
+  Let's Encrypt), because `.htaccess` sends every visitor to `https://sunrisesteel.co`. Then delete the old files from
+  `public_html` and upload the contents of `dist/`, including the hidden `.htaccess`.
+
+Both include: permanent 301 redirects from the old site's pages (`billets.html`, `contact-us.html` and the rest, see
+`OLD_URLS` in `src/data/seo.ts`) so Google carries their ranking over, and security headers (HSTS, a strict
+Content-Security-Policy, no framing by other sites, no camera/mic/location access).
+
+After launch: add the site to Google Search Console, submit `https://sunrisesteel.co/sitemap.xml`, and use
+"URL inspection > Request indexing" on the home page. Claim the company's Google Business Profile with the same name,
+address and phone as the site.
+
+Weak devices (2 GB of memory or less, 2 CPU cores or fewer, or data saver on; see `src/lib/device.ts`) get the same
+design with lighter work: canvases at 1x resolution, native scrolling instead of smooth scrolling, no cursor sparks,
+and the product photo before the 3D view.

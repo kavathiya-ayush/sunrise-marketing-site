@@ -161,3 +161,16 @@ export function headTags(m: PageMeta, base = SITE_URL) {
   ]
   return lines.filter(Boolean).join('\n    ')
 }
+
+/** Pages of the old sunrisesteel.co site (indexed by Google) and where each now lives: sent as permanent 301 redirects. */
+export const OLD_URLS: Record<string, string> = {
+  '/index.html': '/', '/index.php': '/', '/templates/*': '/',
+  '/overview.html': '/about', '/awards-and-recognition.html': '/about',
+  '/md-desk.html': '/md-desk', '/our-process.html': '/process',
+  '/products.html': '/products', '/steel-bars.html': '/products', '/oil-gas.html': '/products',
+  '/billets.html': '/products/billets', '/round-bars.html': '/products/round-bars',
+  '/square-bars.html': '/products/square-bars', '/hexagonal-bars.html': '/products/hexagonal-bars',
+  '/hexagonal.html': '/products/hexagonal-bars', '/angles.html': '/products/angles',
+  '/channels.html': '/products/channels', '/i-beams.html': '/products/i-beams',
+  '/contact-us.html': '/contact', '/inquiry.html': '/enquiry',
+}

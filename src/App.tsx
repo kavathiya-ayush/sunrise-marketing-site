@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lowEnd } from '@/lib/device'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import Lenis from 'lenis'
@@ -94,7 +95,7 @@ export default function App() {
   const loc = useLocation()
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const first = useRef(true)
-  useSmoothScroll(!reduced)
+  useSmoothScroll(!reduced && !lowEnd)   // native scrolling is smoother on weak devices
   useScrollOnRoute()
   useHead(loc.pathname)
   usePrefetchPages()
