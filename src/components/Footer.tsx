@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 import { CONTACT, PRODUCTS } from '@/data/site'
 import { Arrow } from './Profile'
 
-// Maker's credit: hidden until the copyright line is tapped five times in a row.
+// Maker's credit: a plain "Designed by" button in the footer opens the full line.
 const MAKER = 'Designed and built by Shivam Dynamic: Ayush Kavathiya and Darsh Bhalodi'
 
 export function Footer() {
-  const [taps, setTaps] = useState(0)
+  const [credit, setCredit] = useState(false)
   return (
     <>
       <footer className="site-footer">
@@ -45,12 +45,11 @@ export function Footer() {
             </div>
           </div>
           <div className="foot-bottom">
-            <p onClick={() => setTaps((t) => t + 1)}>
-              © 2026 Sunrise Multi Steel Pvt. Ltd.
-              {taps >= 5 && <span className="foot-maker"><br />{MAKER}</span>}
-            </p>
+            <p>© 2026 Sunrise Multi Steel Pvt. Ltd.</p>
+            <button type="button" className="foot-credit" aria-expanded={credit} aria-controls="foot-maker" onClick={() => setCredit((c) => !c)}>Designed by</button>
             <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
           </div>
+          <p id="foot-maker" className="foot-maker" hidden={!credit}>{MAKER}.</p>
         </div>
       </footer>
       <a className="wa" href={CONTACT.wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with sales on WhatsApp">

@@ -405,7 +405,11 @@ button.nav-link[aria-expanded="true"]::before { transform: translateY(1px) rotat
 .foot-addr strong { color: var(--zinc); font-weight: 600; }
 .foot-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--mill-line); font-size: .88rem; }
 .foot-bottom p { margin: 0; }
-.foot-maker { color: #6F7E83; font-size: .8rem; }
+.foot-credit { margin: 0 auto 0 0; padding: 4px 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.foot-credit:hover, .foot-credit[aria-expanded="true"] { color: var(--zinc); }
+.foot-credit:focus-visible { outline: 2px solid var(--heat); outline-offset: 3px; }
+.foot-maker { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--mill-line); color: var(--zinc); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.foot-maker[hidden] { display: none; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 
