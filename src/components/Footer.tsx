@@ -8,6 +8,12 @@ const MAKER = 'Designed and built by Shivam Dynamic: Ayush Kavathiya and Darsh B
 
 export function Footer() {
   const [credit, setCredit] = useState(false)
+  const openCredit = () => {
+    const next = !credit
+    setCredit(next)
+    // bring the names into view once the line is shown
+    if (next) requestAnimationFrame(() => document.getElementById('foot-maker')?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
+  }
   return (
     <>
       <footer className="site-footer">
@@ -45,8 +51,10 @@ export function Footer() {
             </div>
           </div>
           <div className="foot-bottom">
-            <p>© 2026 Sunrise Multi Steel Pvt. Ltd.</p>
-            <button type="button" className="foot-credit" aria-expanded={credit} aria-controls="foot-maker" onClick={() => setCredit((c) => !c)}>Designed by</button>
+            <p>
+              <button type="button" className="foot-credit" aria-expanded={credit} aria-controls="foot-maker" onClick={openCredit}>Designed by</button>
+              {' '}© 2026 Sunrise Multi Steel Pvt. Ltd.
+            </p>
             <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
           </div>
           <p id="foot-maker" className="foot-maker" hidden={!credit}>{MAKER}.</p>
