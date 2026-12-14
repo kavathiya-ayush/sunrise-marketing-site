@@ -1,0 +1,8 @@
+/* TEAM */
+Studio: Shivam Dynamic
+Design and development: Ayush Kavathiya
+Design and development: Darsh Bhalodi
+
+/* SITE */
+Built for: Sunrise Multi Steel Pvt. Ltd.
+Built with: React, TypeScript, Vite, three.js, WebGL

@@ -405,17 +405,19 @@ button.nav-link[aria-expanded="true"]::before { transform: translateY(1px) rotat
 .foot-addr strong { color: var(--zinc); font-weight: 600; }
 .foot-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--mill-line); font-size: .88rem; }
 .foot-bottom p { margin: 0; }
+.foot-maker { color: #6F7E83; font-size: .8rem; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .wa {
   position: fixed; right: 20px; bottom: 20px; z-index: 40; display: inline-flex; align-items: center; gap: 8px;
-  height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: var(--paper); color: var(--ink);
+  height: 48px; padding: 0 18px 0 14px; border-radius: 24px; background: #25D366; color: #fff;
   text-decoration: none; font-weight: 600; font-size: .94rem; box-shadow: 0 10px 30px -10px rgba(15, 20, 22, .5);
   transition: transform .25s var(--e-out);
 }
 .wa:hover { transform: translateY(-2px); }
-.wa svg { width: 22px; height: 22px; fill: none; stroke: #1F8F4E; stroke-width: 1.6; }
+.wa svg { width: 24px; height: 24px; fill: currentColor; }
+.wa:focus-visible { outline: 3px solid var(--heat); outline-offset: 3px; }
 @media (max-width: 600px) { .wa span { display: none; } .wa { padding: 0; width: 48px; justify-content: center; } }
 
 /* ---------- Inner page heads ---------- */

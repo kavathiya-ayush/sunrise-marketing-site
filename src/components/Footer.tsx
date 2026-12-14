@@ -1,8 +1,13 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CONTACT, PRODUCTS } from '@/data/site'
 import { Arrow } from './Profile'
 
+// Maker's credit: hidden until the copyright line is tapped five times in a row.
+const MAKER = 'Designed and built by Shivam Dynamic: Ayush Kavathiya and Darsh Bhalodi'
+
 export function Footer() {
+  const [taps, setTaps] = useState(0)
   return (
     <>
       <footer className="site-footer">
@@ -40,13 +45,16 @@ export function Footer() {
             </div>
           </div>
           <div className="foot-bottom">
-            <p>© 2026 Sunrise Multi Steel Pvt. Ltd.</p>
+            <p onClick={() => setTaps((t) => t + 1)}>
+              © 2026 Sunrise Multi Steel Pvt. Ltd.
+              {taps >= 5 && <span className="foot-maker"><br />{MAKER}</span>}
+            </p>
             <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
           </div>
         </div>
       </footer>
       <a className="wa" href={CONTACT.wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with sales on WhatsApp">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8.5 8.5 0 0 1 7.6 19L4 20l1.1-3.4A8.5 8.5 0 1 1 20 11.5Z" /><path d="M9.5 9.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.5.7-.5.2-1.6.4-3.1-.3-1.5-.7-2.8-2-3.5-3.5-.7-1.5-.5-2.6-.1-3.1Z" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.89.9-3-.2-.31a8.2 8.2 0 1 1 6.85 3.75Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>
         <span>WhatsApp</span>
       </a>
     </>

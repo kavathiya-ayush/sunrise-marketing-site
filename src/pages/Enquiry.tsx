@@ -98,7 +98,7 @@ export default function Enquiry() {
     <>
       <EnquiryHero />
       <section className="eq-body" aria-label="Enquiry form">
-        <div className="wrap eq-grid">
+        <div className="wrap eq-grid" data-step={step}>
           <form ref={formRef} className="eq-form" noValidate onSubmit={(e) => e.preventDefault()}>
             <ol className="eq-steps" aria-label="Progress" style={{ '--p': step / 2 } as CSSProperties}>
               {STEP_NAMES.map((n, i) => <li key={n} className={cn(i < step && 'done', i === step && 'now')} aria-current={i === step ? 'step' : undefined}><span>{n}</span></li>)}

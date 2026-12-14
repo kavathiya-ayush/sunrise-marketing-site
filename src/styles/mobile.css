@@ -1,0 +1,44 @@
+/* Phone-only layout (600 px and narrower): shorter pages, less scrolling.
+   Nothing here applies on tablets or laptops. `html` raises specificity so these
+   win over page stylesheets that load later. */
+@media (max-width: 600px) {
+  html { --sec: 52px; }
+
+  /* WhatsApp button: clear of the home bar on iPhones */
+  html .wa { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 52px; height: 52px; border-radius: 50%; }
+
+  /* Home hero: product picker on one swipeable line instead of three */
+  html .picks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
+  html .picks::-webkit-scrollbar { display: none; }
+  html .picks button { white-space: nowrap; }
+
+  /* Home lab checks: two across, the detail shows on the one you tap */
+  html .lab-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html .lab-check:not(.is-on) .lab-check-d { display: none; }
+
+  /* Products: two cards across, photo and name only */
+  html .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html .pcard a { padding: 16px 14px 18px; }
+  html .pcard-shot { height: 92px; margin: 0 -4px 12px; }
+  html .pcard-name { font-size: 1.15rem; }
+  html .pcard a > p:not(.pcard-kind) { display: none; }
+  html .pcard .link { font-size: .9rem; margin-top: 10px; }
+
+  /* Call-to-action band */
+  html .cta { padding-block: 64px; }
+
+  /* Footer: products and company side by side, tighter spacing */
+  html .foot-top { padding: 32px 0; }
+  html .foot-line { font-size: 1.3rem; }
+  html .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; padding: 32px 0; }
+  html .foot-grid > div:first-child, html .foot-grid > div:last-child { grid-column: 1 / -1; }
+  html .foot-addr p { margin: 0 0 12px; }
+  html .foot-bottom { padding-bottom: 64px; }   /* room for the WhatsApp button */
+}
+
+/* Quote page, phones and tablets: the enquiry slip only appears on the last step,
+   so the form is not followed by a long preview on every step. */
+@media (max-width: 1000px) {
+  html .eq-grid:not([data-step="2"]) .slip-wrap { display: none; }
+  html .eq-talk { margin-top: 8px; }
+}
