@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import { CONTACT, PRODUCTS } from '@/data/site'
 import { Arrow } from './Profile'
 
-// Maker's credit. Set MAKER_URL to the studio's website to make the name a link (opens in a new tab).
+// Maker's credit: links to the studio (new tab); hovering or focusing it shows the full line in a tooltip.
 const MAKER = 'Shivam Dynamic'
-const MAKER_URL = ''
+const MAKER_URL = 'https://shivam-dynamic.vercel.app/'
+const MAKER_LINE = 'Designed and built by Shivam Dynamic: Ayush Kavathiya and Darsh Bhalodi.'
 
 export function Footer() {
   return (
@@ -46,8 +47,11 @@ export function Footer() {
           <div className="foot-bottom">
             <p>© 2026 Sunrise Multi Steel Pvt. Ltd.</p>
             <div className="foot-bottom-end">
-              <p className="foot-by">Designed by{' '}
-                {MAKER_URL ? <a href={MAKER_URL} target="_blank" rel="noopener">{MAKER}</a> : <span>{MAKER}</span>}
+              <p className="foot-by">
+                <a href={MAKER_URL} target="_blank" rel="noopener" aria-describedby="foot-by-tip">
+                  Designed by <b>{MAKER}</b>
+                </a>
+                <span className="foot-tip" id="foot-by-tip" role="tooltip">{MAKER_LINE}</span>
               </p>
               <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
             </div>

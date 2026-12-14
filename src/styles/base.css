@@ -406,7 +406,22 @@ button.nav-link[aria-expanded="true"]::before { transform: translateY(1px) rotat
 .foot-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--mill-line); font-size: .88rem; }
 .foot-bottom p { margin: 0; }
 .foot-bottom-end { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; }
-.foot-by span, .foot-by a { color: var(--zinc); font-weight: 600; }
+.foot-by { position: relative; }
+.foot-by a { color: inherit; }
+.foot-by b { color: var(--zinc); font-weight: 600; transition: color .2s; }
+.foot-by a:hover b, .foot-by a:focus-visible b { color: var(--glow); }
+/* Custom tooltip above the credit: shows on hover and keyboard focus */
+.foot-tip {
+  position: absolute; right: 0; bottom: calc(100% + 14px); z-index: 5; width: max-content; max-width: min(340px, 86vw);
+  padding: 12px 16px; border-radius: 4px; background: var(--paper); color: var(--ink); border-top: 3px solid var(--heat);
+  font-size: .9rem; font-weight: 600; line-height: 1.45; text-align: left; white-space: normal;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .6); pointer-events: none;
+  opacity: 0; transform: translateY(6px); visibility: hidden; transition: opacity .2s, transform .2s var(--e-out), visibility .2s;
+}
+.foot-tip::after { content: ""; position: absolute; right: 28px; top: 100%; border: 7px solid transparent; border-top-color: var(--paper); }
+.foot-by:hover .foot-tip, .foot-by:focus-within .foot-tip { opacity: 1; transform: none; visibility: visible; }
+@media (max-width: 600px) { .foot-tip { right: auto; left: 0; } .foot-tip::after { right: auto; left: 28px; } }
+@media (prefers-reduced-motion: reduce) { .foot-tip { transition: none; transform: none; } }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 
