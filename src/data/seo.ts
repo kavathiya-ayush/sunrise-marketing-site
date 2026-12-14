@@ -123,6 +123,8 @@ export function structuredData(m: PageMeta, base = SITE_URL) {
         streetAddress: 'Survey No. 68/2P1, 68/2P2, 68/2P3 & 70 P1, Village Garida',
         addressLocality: 'Wankaner', addressRegion: 'Gujarat', postalCode: '363621', addressCountry: 'IN',
       },
+      geo: { '@type': 'GeoCoordinates', latitude: CONTACT.factoryGeo.lat, longitude: CONTACT.factoryGeo.lng },
+      hasMap: CONTACT.factoryMap,
     },
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: CONTACT.phone.replace(/\s/g, ''), email: CONTACT.email, areaServed: 'IN' },
   }

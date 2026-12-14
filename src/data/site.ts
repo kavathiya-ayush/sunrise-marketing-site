@@ -10,7 +10,8 @@ export const CONTACT = {
   office: '4th Floor, PAN Empire, Nana Mava Road, opp. Silver Heights Road, Karan Park, Rajkot, Gujarat 360001',
   factory: 'Survey No. 68/2P1, 68/2P2, 68/2P3 & 70 P1, Village Garida, Ta. Wankaner, Dist. Morbi, Gujarat 363621',
   officeMap: 'https://maps.app.goo.gl/x1Dj6kN72W3rDUsMA',
-  factoryMap: 'https://www.google.com/maps/search/?api=1&query=Garida+Wankaner+Morbi+Gujarat',
+  factoryMap: 'https://maps.app.goo.gl/ZYLXqQwSqJLSw6S36',   // Google listing "Sunrise Multisteel Pvt Ltd"
+  factoryGeo: { lat: 22.5041199, lng: 71.0496726 },
 }
 
 export type ShapeId =
