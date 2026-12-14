@@ -1,19 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CONTACT, PRODUCTS } from '@/data/site'
 import { Arrow } from './Profile'
 
-// Maker's credit: a plain "Designed by" button in the footer opens the full line.
-const MAKER = 'Designed and built by Shivam Dynamic: Ayush Kavathiya and Darsh Bhalodi'
+// Maker's credit. Set MAKER_URL to the studio's website to make the name a link (opens in a new tab).
+const MAKER = 'Shivam Dynamic'
+const MAKER_URL = ''
 
 export function Footer() {
-  const [credit, setCredit] = useState(false)
-  const openCredit = () => {
-    const next = !credit
-    setCredit(next)
-    // bring the names into view once the line is shown
-    if (next) requestAnimationFrame(() => document.getElementById('foot-maker')?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
-  }
   return (
     <>
       <footer className="site-footer">
@@ -51,13 +44,14 @@ export function Footer() {
             </div>
           </div>
           <div className="foot-bottom">
-            <p>
-              <span className="foot-credit" role="button" tabIndex={0} aria-expanded={credit} aria-controls="foot-maker" onClick={openCredit}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCredit() } }}>Designed by</span> © 2026 Sunrise Multi Steel Pvt. Ltd.
-            </p>
-            <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
+            <p>© 2026 Sunrise Multi Steel Pvt. Ltd.</p>
+            <div className="foot-bottom-end">
+              <p className="foot-by">Designed by{' '}
+                {MAKER_URL ? <a href={MAKER_URL} target="_blank" rel="noopener">{MAKER}</a> : <span>{MAKER}</span>}
+              </p>
+              <a href="#main" className="to-top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0 }) }}>Back to top</a>
+            </div>
           </div>
-          <p id="foot-maker" className="foot-maker" hidden={!credit}>{MAKER}.</p>
         </div>
       </footer>
       <a className="wa" href={CONTACT.wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with sales on WhatsApp">
